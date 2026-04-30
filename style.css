@@ -63,7 +63,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(21, 50, 74, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(8px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
@@ -78,10 +78,15 @@ a {
 
 .logo {
   text-decoration: none;
-  color: #fff;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.logo img {
+  height: 44px;
+  width: auto;
+  display: block;
 }
 
 .main-nav {
@@ -92,10 +97,9 @@ a {
 
 .main-nav a {
   text-decoration: none;
-  color: #fff;
+  color: #00c8e0;
   font-weight: 500;
   font-size: 0.98rem;
-  opacity: 0.95;
 }
 
 .main-nav a:hover {
@@ -106,8 +110,8 @@ a {
 
 .hero {
   background:
-    linear-gradient(180deg, rgba(16, 38, 56, 0.78), rgba(16, 38, 56, 0.84)),
-    linear-gradient(120deg, #43617a, #27455e 50%, #19354d);
+    linear-gradient(180deg, rgba(0, 31, 63, 0.85), rgba(0, 31, 63, 0.90)),
+    linear-gradient(120deg, #0d2b4e, #001f3f 50%, #001229);
   color: #fff;
   padding: 7rem 0 6rem;
   position: relative;
@@ -116,19 +120,30 @@ a {
 
 .hero-map-deco {
   position: absolute;
-  right: -8%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 80%;
-  max-width: 1000px;
-  opacity: 0.18;
+  inset: 0;
   pointer-events: none;
   user-select: none;
 }
 
+.hero-map-deco::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('ruots_rv.png') center 26% / cover no-repeat;
+  mix-blend-mode: lighten;
+  filter: brightness(9);
+  opacity: 0.45;
+}
+
 .hero-map-deco img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+  mix-blend-mode: lighten;
+  opacity: 0.25;
+  position: relative;
+  z-index: 1;
 }
 
 
@@ -147,9 +162,12 @@ a {
 
 .hero h1 {
   margin: 0 0 var(--space-4);
-  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-size: clamp(3.6rem, 7.5vw, 6.6rem);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  color: #00c8e0;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.04em;
 }
 
 .hero-text {
@@ -316,6 +334,243 @@ a {
 
   .section {
     padding: 4.5rem 0;
+  }
+}
+
+/* ---- Projekti-sivut ---- */
+
+.status-badge {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-lainvoimainen {
+  background: rgba(80, 200, 120, 0.18);
+  color: #2e9e58;
+  border: 1px solid rgba(80, 200, 120, 0.4);
+}
+
+.project-section {
+  padding-top: var(--space-7);
+}
+
+.project-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.project-sidebar {
+  position: sticky;
+  top: 96px;
+}
+
+.project-nav {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.project-nav-label {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-soft);
+}
+
+.project-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.project-nav ul li a {
+  display: block;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.93rem;
+  color: var(--color-primary);
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.project-nav ul li a:hover {
+  background: var(--color-surface-soft);
+}
+
+.project-intro {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-block {
+  margin-bottom: var(--space-7);
+}
+
+.project-block h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--color-primary);
+  margin: 0 0 var(--space-5);
+}
+
+/* Timeline */
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--space-4);
+  position: relative;
+  padding-bottom: var(--space-5);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 120px;
+  top: 8px;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-border);
+  transform: translateX(calc(var(--space-4) / 2 - 1px));
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-item--done .timeline-date {
+  color: #2e9e58;
+}
+
+.timeline-item--done .timeline-body::before {
+  background: #2e9e58;
+  border-color: #2e9e58;
+}
+
+.timeline-date {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-soft);
+  padding-top: 4px;
+  text-align: right;
+}
+
+.timeline-body {
+  position: relative;
+  padding-left: calc(var(--space-4) + 12px);
+}
+
+.timeline-body::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--space-4) / 2 - 6px);
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  border: 2px solid var(--color-accent);
+}
+
+.timeline-body h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+.timeline-body p {
+  margin: 0 0 0.5rem;
+  color: var(--color-text-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Asiakirjakortit */
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.doc-card {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.doc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(16, 38, 56, 0.12);
+}
+
+.doc-card-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.doc-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+.doc-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-text-soft);
+}
+
+@media (max-width: 900px) {
+  .project-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .project-sidebar {
+    position: static;
+  }
+
+  .doc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-item {
+    grid-template-columns: 90px 1fr;
   }
 }
 
